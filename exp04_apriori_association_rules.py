@@ -91,7 +91,7 @@ print(rules[
      'lift']
 ])
 
-pip install pandas mlxtend
+#pip install pandas mlxtend
 
 5. CONCLUSION
 Successfully implemented the Apriori algorithm using Python. Identified frequent itemsets and generated association rules using minimum support and minimum confidence. Understood how Apriori helps identify customer purchasing patterns.
