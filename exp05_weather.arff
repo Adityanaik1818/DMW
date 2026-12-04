@@ -71,56 +71,46 @@ Part B: Naive Bayes
 8. Compare both classifiers.
 9. Stop.
 
-import pandas as pd
+Code:
+Dataset: Weather dataset (Class Attribute: Play)
  
-from mlxtend.preprocessing import TransactionEncoder
-from mlxtend.frequent_patterns import apriori
-from mlxtend.frequent_patterns import association_rules
+Outlook    Temperature  Humidity  Windy  Play
+Sunny      Hot          High      False  No
+Sunny      Hot          High      True   No
+Overcast   Hot          High      False  Yes
+Rainy      Mild         High      False  Yes
+Rainy      Cool         Normal    False  Yes
+Rainy      Cool         Normal    True   No
+Overcast   Cool         Normal    True   Yes
+Sunny      Mild         High      False  No
+Sunny      Cool         Normal    False  Yes
+Rainy      Mild         Normal    False  Yes
+Sunny      Mild         Normal    True   Yes
+Overcast   Mild         High      True   Yes
+Overcast   Hot          Normal    False  Yes
+Rainy      Mild         High      True   No
  
-# Step 1: Create transactions
-transactions = [
-   ['Milk', 'Bread', 'Butter'],
-   ['Bread', 'Butter'],
-   ['Milk', 'Bread'],
-   ['Milk', 'Butter'],
-   ['Milk', 'Bread', 'Butter']
-]
  
-# Step 2: Convert transactions into Boolean format
-te = TransactionEncoder()
+Part A: Decision Tree using J48
+1. Open WEKA.
+2. Select Explorer.
+3. Click the Preprocess tab.
+4. Load the Weather dataset.
+5. Set the class attribute to Play.
+6. Click the Classify tab.
+7. Click Choose.
+8. Select trees -> J48.
+9. Select the test option: Use training set or 10-fold cross-validation.
+10. Click Start.
+11. Observe the classification accuracy, confusion matrix, and generated decision tree.
  
-te_array = te.fit(transactions).transform(transactions)
+Part B: Naive Bayes Classification
+1. Open the same dataset in WEKA Explorer.
+2. Select the Classify tab.
+3. Click Choose.
+4. Select bayes -> NaiveBayes.
+5. Select the same evaluation method used for J48.
+6. Click Start.
+7. Observe the accuracy, confusion matrix, and classification results.
+
  
-df = pd.DataFrame(
-   te_array,
-   columns=te.columns_
-)
- 
-print("Transaction Dataset:")
-print(df)
- 
-# Step 3: Apply Apriori
-frequent_itemsets = apriori(
-   df,
-   min_support=0.4,
-   use_colnames=True
-)
- 
-print("\nFrequent Itemsets:")
-print(frequent_itemsets)
- 
-# Step 4: Generate association rules
-rules = association_rules(
-  frequent_itemsets,
-  metric="confidence",
-  min_threshold=0.6
-)
- 
-print("\nAssociation Rules:")
-print(rules[
-  ['antecedents',
-   'consequents',
-   'support',
-   'confidence',
-   'lift']
-     ])
