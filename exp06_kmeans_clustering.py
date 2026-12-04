@@ -151,3 +151,6 @@ plt.xticks(range(1, 10))
 plt.show()
 
 #pip install numpy pandas matplotlib seaborn scikit-learn
+
+5. CONCLUSION
+Successfully implemented K-Means clustering using Python and Scikit-learn. Divided the dataset into four clusters and visualized the results using Matplotlib and Seaborn. Also used the Elbow Method to analyse the suitable number of clusters.
