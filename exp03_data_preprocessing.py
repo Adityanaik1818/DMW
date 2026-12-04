@@ -120,3 +120,6 @@ df.info()
 
 print("\nRemaining Missing Values:")
 print(df.isnull().sum()) 
+
+5. CONCLUSION
+Successfully implemented data preprocessing techniques using Python. Handled missing values, removed duplicate records, encoded categorical data and applied normalization and standardization. Learned how preprocessing improves data quality.
