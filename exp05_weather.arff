@@ -1,0 +1,126 @@
+Experiment No. 5: Build Classification Models Using Decision Tree and Naive Bayes in WEKA
+
+1. AIM
+To build classification models using Decision Tree and Naive Bayes algorithms in WEKA and evaluate their performance.
+
+2. THEORY
+Classification is a supervised machine learning technique used to predict the class or category of new data using previously labelled data.
+
+WEKA stands for Waikato Environment for Knowledge Analysis. It is a machine learning tool used for data preprocessing, classification, clustering and evaluation.
+
+A) Decision Tree (J48)
+
+A Decision Tree is a tree-based classification algorithm.
+- Internal nodes represent attributes.
+- Branches represent conditions.
+- Leaf nodes represent the final class.
+J48 is the WEKA implementation of the C4.5 Decision Tree algorithm.
+
+Working:
+1. Select the best attribute.
+2. Divide the dataset into smaller groups.
+3. Repeat the splitting process.
+4. Continue until the data is classified.
+5. Generate the decision tree.
+B) Naive Bayes
+
+Naive Bayes is a probability-based classification algorithm. It uses Bayes' theorem and assumes that attributes are conditionally independent given the class.
+
+Bayes' Theorem:
+\[
+P(C|X)=\frac{P(X|C)\times P(C)}{P(X)}
+\]
+
+Where:
+- P(C|X) = Posterior probability
+- P(X|C) = Likelihood
+- P(C) = Prior probability
+- P(X) = Evidence
+The algorithm predicts the class with the highest probability.
+
+C) Model Evaluation
+- Accuracy = Correct Predictions / Total Predictions × 100
+- Precision = TP / (TP + FP)
+- Recall = TP / (TP + FN)
+- F1-Score = 2 × Precision × Recall / (Precision + Recall)
+
+3. ALGORITHM / PROCEDURE
+
+Part A: Decision Tree using J48
+1. Start.
+2. Open WEKA.
+3. Select Explorer.
+4. Open the Preprocess tab.
+5. Load the Weather dataset.
+6. Set the class attribute to Play.
+7. Open the Classify tab.
+8. Click Choose.
+9. Select Trees → J48.
+10. Select Use Training Set or 10-fold Cross-validation.
+11. Click Start.
+12. Observe the accuracy, confusion matrix and decision tree.
+
+Part B: Naive Bayes
+1. Open the same Weather dataset.
+2. Select the Classify tab.
+3. Click Choose.
+4. Select Bayes → NaiveBayes.
+5. Select the same evaluation method.
+6. Click Start.
+7. Observe the accuracy and confusion matrix.
+8. Compare both classifiers.
+9. Stop.
+
+import pandas as pd
+ 
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori
+from mlxtend.frequent_patterns import association_rules
+ 
+# Step 1: Create transactions
+transactions = [
+   ['Milk', 'Bread', 'Butter'],
+   ['Bread', 'Butter'],
+   ['Milk', 'Bread'],
+   ['Milk', 'Butter'],
+   ['Milk', 'Bread', 'Butter']
+]
+ 
+# Step 2: Convert transactions into Boolean format
+te = TransactionEncoder()
+ 
+te_array = te.fit(transactions).transform(transactions)
+ 
+df = pd.DataFrame(
+   te_array,
+   columns=te.columns_
+)
+ 
+print("Transaction Dataset:")
+print(df)
+ 
+# Step 3: Apply Apriori
+frequent_itemsets = apriori(
+   df,
+   min_support=0.4,
+   use_colnames=True
+)
+ 
+print("\nFrequent Itemsets:")
+print(frequent_itemsets)
+ 
+# Step 4: Generate association rules
+rules = association_rules(
+  frequent_itemsets,
+  metric="confidence",
+  min_threshold=0.6
+)
+ 
+print("\nAssociation Rules:")
+print(rules[
+  ['antecedents',
+   'consequents',
+   'support',
+   'confidence',
+   'lift']
+     ])
