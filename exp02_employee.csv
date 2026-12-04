@@ -1,0 +1,96 @@
+1. AIM
+To perform ETL (Extract, Transform and Load) operations using Pentaho Data Integration (PDI/Kettle) to extract employee data from a CSV file, transform it and load it into a MySQL database.
+
+2. THEORY
+ETL stands for Extract, Transform and Load. It is a process used in data warehousing to collect data from different sources, process it and store it in a target database.
+
+Three steps of ETL:
+1. Extract: Collect data from a source such as a CSV file.
+2. Transform: Clean, filter and modify the extracted data.
+3. Load: Store the transformed data in a target database.
+Pentaho Data Integration (PDI/Kettle) is an open-source tool used to perform ETL operations. Its graphical interface is called Spoon.
+
+3. ALGORITHM / PROCEDURE
+1. Start.
+2. Install Java and Pentaho Data Integration.
+3. Open the Spoon application.
+4. Create a CSV file containing employee details.
+5. Create a new transformation in Pentaho.
+6. Add the CSV File Input step to extract data.
+7. Configure the file path and field names.
+8. Add the Select Values step to select required columns.
+9. Add the Filter Rows step.
+10. Set the condition as Salary greater than 40000.
+11. Connect the TRUE output to the Table Output step.
+12. Configure the MySQL database connection.
+13. Select the Employee table.
+14. Execute the transformation.
+15. Verify the records in MySQL.
+16. Stop.
+
+A) CREATE SOURCE CSV FILE
+ 
+Create a CSV file named employee.csv with the following sample data.
+ 
+Emp_ID,Emp_Name,Department,Salary,City
+101,Amit,IT,45000,Pune
+102,Neha,HR,35000,Mumbai
+103,Rahul,IT,55000,Pune
+104,Priya,Finance,40000,Nashik
+105,John,IT,60000,Mumbai
+106, Sneha,HR,30000,Pune
+ 
+ 
+B) CREATE TARGET DATABASE AND TABLE
+ 
+Execute the following SQL commands in MySQL Workbench.
+ 
+CREATE DATABASE ETL_Database;
+ 
+USE ETL_Database;
+ 
+CREATE TABLE Employee (
+    Emp_ID INT PRIMARY KEY,
+    Emp_Name VARCHAR(50),
+    Department VARCHAR(30),
+    Salary DECIMAL(10,2),
+    City VARCHAR(30)
+);
+ 
+ 
+C) ETL IMPLEMENTATION USING PENTAHO KETTLE
+ 
+Perform the following operations in Pentaho Spoon.
+ 
+Step 1: Extract
+    Open Pentaho Spoon.
+    Create a new transformation.
+    Drag and drop the CSV File Input step.
+    Select the employee.csv file.
+    Specify the field names and data types.
+    Preview the extracted records.
+ 
+Step 2: Transform
+    Add the Select Values step to select required columns.
+    Add the Filter Rows step to filter employees whose salary is greater than 40000.
+    Configure the condition:
+ 
+        Salary > 40000
+ 
+    Connect the TRUE output of Filter Rows to the next step.
+ 
+Step 3: Load
+    Add the Table Output step.
+    Configure the MySQL database connection.
+    Select the target table named Employee.
+    Map the required fields.
+    Execute the transformation to load the records.
+ 
+ 
+D) VERIFY THE LOADED DATA
+ 
+Execute the following SQL query in MySQL Workbench.
+ 
+USE ETL_Database;
+ 
+SELECT * FROM Employee;
