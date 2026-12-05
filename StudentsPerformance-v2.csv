@@ -1,0 +1,16 @@
+gender,study_hours,math_score,reading_score
+male,2,55.0,60
+female,4,78.0,82
+male,3,65.0,68
+female,5,88.0,90
+male,1,45.0,50
+female,6,92.0,95
+,3,70.0,72
+male,4,,75
+female,5,85.0,88
+male,2,60.0,62
+female,6,90.0,91
+male,3,68.0,70
+female,4,76.0,80
+male,5,82.0,84
+male,2,55.0,60
